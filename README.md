@@ -70,3 +70,61 @@ The breakpoint was on the first `System.out.println(item)` from step 4.
 | After `item = new Software(...)` | `Product`     | `Software`  |
 
 The variable stayed a `Product` reference, but the object it referred to changed from a `Book` to a `Software`.
+
+## Lab 9 - Java Interfaces
+
+The Lab 9 code is in the package `ie.atu.lab9`. Run `ie.atu.lab9.Main`.
+
+| Type             | Kind      | Purpose                                          |
+|------------------|-----------|--------------------------------------------------|
+| `Printable`      | Interface | Requires `getDisplayText()`                      |
+| `Identifiable`   | Interface | Requires `getId()` (optional extension)          |
+| `Product`        | Class     | Copied from Lab 8                                |
+| `Book`           | Class     | Extends `Product` and implements `Printable`     |
+| `Invoice`        | Class     | Implements `Printable` and `Identifiable`        |
+| `Customer`       | Class     | Implements `Printable`                           |
+| `DisplayService` | Class     | Displays every item in an `ArrayList<Printable>` |
+| `Main`           | Class     | Creates the objects and runs the service         |
+
+### Lab 9 output
+
+```text
+Java Programming | Base price: 45.0 | Author: John Smith | Final price: 40.5
+Invoice: INV-1001 | Total: 75.0
+OOP Explained | Base price: 30.0 | Author: Jane Murphy | Final price: 27.0
+Customer: Alex Murphy | Email: alex@example.com
+Invoice ID: INV-1002
+```
+
+### Lab 9 reflection
+
+**1. What is the difference between `extends` and `implements`?**
+`extends` inherits fields and methods from a parent class, and a class can extend only one class. `implements` means the class agrees to provide the methods an interface requires, and a class can implement several interfaces. `Book` does both: it extends `Product` and implements `Printable`.
+
+**2. Why is `Invoice` not a subclass of `Product`? Why can both `Book` and `Invoice` implement `Printable`?**
+An invoice is not a product. It is a record with an invoice number and a total, so making it extend `Product` would model it wrongly. `Printable` only says that an object can produce display text. Both classes can do that, so both can implement it even though they are not related.
+
+**3. Why does Java reject `first.calculatePrice()` when `first` is declared as `Printable`?**
+The compiler checks the declared type, not the real object. `Printable` only declares `getDisplayText()`, so `calculatePrice()` cannot be found, even though the object is a `Book`.
+
+**4. How does the loop in `DisplayService` select the correct method for each object?**
+The loop makes the same call, `item.getDisplayText()`, every time. At runtime Java looks at the real object and runs that class's version, so no `if` statement or cast is needed.
+
+**5. What error did you observe when you removed the interface method from `Invoice`, and why?**
+The compiler reported: `Invoice is not abstract and does not override abstract method getDisplayText() in Printable`. `Invoice` had promised to implement `Printable` but no longer provided the required method. Removing only `public` gave a different error about weaker access privileges, because interface methods are public.
+
+**6. Why could you add `Customer` without modifying `DisplayService`?**
+`DisplayService` depends only on `Printable`. `Customer` implements `Printable`, so it can go in the same list and be displayed without any change to the service.
+
+### Lab 9 debugger observations
+
+The breakpoint was on the line inside the loop in `DisplayService`.
+
+| Iteration | Declared type | Object type |
+|-----------|---------------|-------------|
+| 1         | `Printable`   | `Book`      |
+| 2         | `Printable`   | `Invoice`   |
+| 3         | `Printable`   | `Book`      |
+| 4         | `Printable`   | `Customer`  |
+
+The loop contains one method call, but the method that runs changes with the object.
