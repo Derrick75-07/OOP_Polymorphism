@@ -1,8 +1,8 @@
 package ie.atu.lab8;
 
 public class Product {
-    private String name;
-    private double price;
+    private final String name;
+    private final double price;
 
     public Product(String name, double price) {
         this.name = name;
@@ -23,6 +23,6 @@ public class Product {
 
     @Override
     public String toString() {
-        return name + " | Base price: " + price;
+        return getName() + " | Base price: " + price;
     }
 }

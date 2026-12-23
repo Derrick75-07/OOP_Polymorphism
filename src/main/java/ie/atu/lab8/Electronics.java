@@ -1,7 +1,7 @@
 package ie.atu.lab8;
 
 public class Electronics extends Product {
-    private int warrantyMonths;
+    private final int warrantyMonths;
 
     public Electronics(String name, double price, int warrantyMonths) {
         super(name, price);
@@ -14,7 +14,7 @@ public class Electronics extends Product {
 
     @Override
     public String toString() {
-        return super.toString() + " | Warranty: " + warrantyMonths + " months";
+        return super.toString() + " | Warranty: " + getWarrantyMonths() + " months";
     }
 
     @Override

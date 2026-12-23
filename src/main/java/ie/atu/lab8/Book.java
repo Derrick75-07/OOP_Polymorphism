@@ -1,7 +1,7 @@
 package ie.atu.lab8;
 
 public class Book extends Product {
-    private String author;
+    private final String author;
 
     public Book(String name, double price, String author) {
         super(name, price);
@@ -14,7 +14,7 @@ public class Book extends Product {
 
     @Override
     public String toString() {
-        return super.toString() + " | Author: " + author;
+        return super.toString() + " | Author: " + getAuthor();
     }
 
     @Override
